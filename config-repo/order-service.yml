@@ -1,0 +1,14 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+
+customer:
+  service:
+    url: http://customer-service/api/customers
+
+product:
+  service:
+    url: http://product-service/api/products

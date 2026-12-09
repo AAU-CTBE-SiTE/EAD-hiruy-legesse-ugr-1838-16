@@ -1,0 +1,33 @@
+# Shared configuration & sensitive properties stored in Git and served by Config Server
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/enterprise_lab_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: labuser
+    password: labsecret_password_2026
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env
+
+app:
+  security:
+    internal-secret: ead-lab10-super-secret-key-2026

@@ -1,0 +1,42 @@
+### 1. Create an Order (OrderService - port 8081)
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "103",
+  "product": "Macbook",
+  "amount": 89.0
+}
+
+### 2. Get All Orders
+GET http://localhost:8081/api/orders/allorders
+
+### 3. Get Orders by Customer ID
+GET http://localhost:8081/api/orders/customer/103
+
+### 4. Actuator Discovery (OrderService)
+GET http://localhost:8081/actuator
+
+### 5. Actuator Info
+GET http://localhost:8081/actuator/info
+
+### 6. Actuator Health
+GET http://localhost:8081/actuator/health
+
+### 7. Actuator Beans
+GET http://localhost:8081/actuator/beans
+
+### 8. Actuator Metrics (list & specific JVM memory metric)
+GET http://localhost:8081/actuator/metrics
+###
+GET http://localhost:8081/actuator/metrics/jvm.memory.used
+
+### 9. Actuator HTTP Exchanges (Traces)
+GET http://localhost:8081/actuator/httpexchanges
+
+### 10. Admin Server Actuator Health & Metrics (port 8888)
+GET http://localhost:8888/actuator/health
+###
+GET http://localhost:8888/actuator/metrics
+###
+GET http://localhost:8888/actuator/beans
